@@ -298,14 +298,14 @@ vm_distance_squared vm_vec_dist2(const vms_vector &v0,const vms_vector &v1)
 //uses dist = largest + next_largest*3/8 + smallest*3/16
 vm_magnitude vm_vec_mag_quick(const vms_vector &v)
 {
-	fix a{std::abs(v.x)};
-	fix b{std::abs(v.y)};
+	fix a{abs(v.x)};
+	fix b{abs(v.y)};
 
 	if (a < b) {
 		std::swap(a, b);
 	}
 
-	fix c{std::abs(v.z)};
+	fix c{abs(v.z)};
 	if (b < c) {
 		std::swap(b, c);
 		if (a < b) {

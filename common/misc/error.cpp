@@ -112,9 +112,9 @@ void (Error)(const char *filename, const unsigned line, const char *func, const 
 	char exit_message[MAX_MSG_LEN]; // don't put the new line in for dialog output
 	va_list arglist;
 
-	const std::size_t leader = std::max(snprintf(exit_message, sizeof(exit_message), "%s:%u: %s: error: ", filename, line, func), 0);
+	const std::size_t leader = fmax(snprintf(exit_message, sizeof(exit_message), "%s:%u: %s: error: ", filename, line, func), 0);
 	va_start(arglist,fmt);
-	const std::size_t len = std::max(vsnprintf(exit_message + leader, sizeof(exit_message) - leader, fmt, arglist), 0);
+	const std::size_t len = fmax(vsnprintf(exit_message + leader, sizeof(exit_message) - leader, fmt, arglist), 0);
 	va_end(arglist);
 	abort_print_exit_message({exit_message, leader + len});
 }
@@ -124,7 +124,7 @@ void (UserError)(const char *fmt,...)
 	char exit_message[MAX_MSG_LEN]; // don't put the new line in for dialog output
 	va_list arglist;
 	va_start(arglist,fmt);
-	const std::size_t len = std::max(vsnprintf(exit_message, sizeof(exit_message), fmt, arglist), 0);
+	const std::size_t len = fmax(vsnprintf(exit_message, sizeof(exit_message), fmt, arglist), 0);
 	va_end(arglist);
 	graceful_print_exit_message({exit_message, len});
 }
